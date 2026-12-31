@@ -15,7 +15,7 @@ As an example let's create a simple widget which displays a currency rate betwee
 
 # Get the currency rate
 
-I've chosen the simple service: [fixer.io](http://fixer.io/), since it's free, simple and return JSON. So the GET request to the following URL: [api.fixer.io/latest?symbols=CHF](http://api.fixer.io/latest?symbols=CHF) would return this JSON:
+I've chosen the simple service: [AllRatesToday](https://allratestoday.com), which serves the European Central Bank rates, since it's free, simple and return JSON. So the GET request to the following URL: [https://allratestoday.com/api/compat/exchangerate-host/latest?symbols=CHF](https://allratestoday.com/api/compat/exchangerate-host/latest?symbols=CHF) would return this JSON:
 
 {% highlight json %}
 {
@@ -35,7 +35,7 @@ The part we are interested in is `1.0847`. So let's write a script which will ma
 import requests
 import json
 
-r = requests.get("http://api.fixer.io/latest?symbols=CHF")
+r = requests.get("https://allratestoday.com/api/compat/exchangerate-host/latest?symbols=CHF")
 resp = json.loads(r.content)
 
 print resp["rates"]["CHF"]

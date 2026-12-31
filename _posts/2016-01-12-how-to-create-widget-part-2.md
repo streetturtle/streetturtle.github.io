@@ -16,7 +16,7 @@ In the first part we've created a text widget which displays a currency rate bet
 
 # Get the currency rate
 
-This part is very similar, same service but with different parameters and slightly different response. HTTP GET to the url: [api.fixer.io/latest?symbols=USD,EUR,JPY,GBP,CHF,CAD,RUB](http://api.fixer.io/latest?symbols=USD,EUR,JPY,GBP,CHF,CAD,RUB) returns following JSON:
+This part is very similar, same service but with different parameters and slightly different response. HTTP GET to the url: [https://allratestoday.com/api/compat/exchangerate-host/latest?symbols=USD,EUR,JPY,GBP,CHF,CAD](https://allratestoday.com/api/compat/exchangerate-host/latest?symbols=USD,EUR,JPY,GBP,CHF,CAD) returns following JSON:
 
 {% highlight json %}
 {
@@ -27,7 +27,6 @@ This part is very similar, same service but with different parameters and slight
     "CHF": 1.0863,
     "GBP": 0.74705,
     "JPY": 128.33,
-    "RUB": 81.9975,
     "USD": 1.0888
   }
 }
@@ -41,7 +40,7 @@ So now we need a script (again in Python) to make a GET request and return the p
 import requests
 import json
 
-r = requests.get("http://api.fixer.io/latest?symbols=USD,EUR,JPY,GBP,CHF,CAD,RUB")
+r = requests.get("https://allratestoday.com/api/compat/exchangerate-host/latest?symbols=USD,EUR,JPY,GBP,CHF,CAD")
 resp = json.loads(r.content)
 rates = resp["rates"]
 
@@ -58,7 +57,6 @@ Save it under `~/.config/awesome/RateWidget/` with name **ratesPopup.py** and te
 ~/.config/awesome/RatesWidget ❯ python ratesPopup.py
 USD 1.0888
 CHF 1.0863
-RUB 81.9975
 JPY 128.33
 GBP 0.74705
 CAD 1.5336
